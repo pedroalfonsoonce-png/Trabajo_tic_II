@@ -1,0 +1,7 @@
+id_equipo,tipo,marca,modelo,num_serie,aula,estado,fecha_alta,responsable,ruta_foto,notas
+EQ-001,Portatil,Lenovo,ThinkPad E14,PF4A9102,Aula 101,Activo,2024-09-15,Carlos Mendez,fotos/eq_001_thinkpad.jpg,Cargador original incluido
+EQ-002,Proyector,Epson,EB-X51,X51K88210,Aula 101,Activo,2024-09-16,Laura Gomez,fotos/eq_002_epson.jpg,Lampara al 85% de vida util
+EQ-003,PC Sobremesa,HP,ProDesk 400 G9,5CG31209X,Aula 204,Mantenimiento,2025-01-10,Carlos Mendez,fotos/eq_003_hp.png,Revision de ventilacion pendiente
+EQ-004,Tablet,Apple,iPad 10a Gen,DMPX4419Q,Laboratorio 3,Activo,2025-02-20,Marta Ruiz,fotos/eq_004_ipad.jpg,Funda antigolpes instalada
+EQ-005,Pizarra Digital,Samsung,Flip Pro 75,S75FP0091,Aula 102,Baja,2023-11-05,Laura Gomez,fotos/eq_005_samsung.jpg,Panel danado sin repuesto
+EQ-006,Impresora 3D,Creality,Ender 3 V3 SE,CRV388412,Laboratorio 1,Activo,2025-03-12,Diego Navarro,fotos/eq_006_ender3.jpg,Cama magnetica calibrada
