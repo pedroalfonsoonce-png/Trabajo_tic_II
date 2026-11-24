@@ -30,5 +30,17 @@ def escribir_csv(equipo):
         "responsable": equipo.responsable,
         "ruta_foto": equipo.notas
     }
+    campos = ["id_equipo",
+            "tipo",
+            "marca",
+            "modelo",
+            "num_serie",
+            "aula",
+            "estado",
+            "fecha_alta",
+            "responsable",
+            "ruta_foto"]
+    escritor = csv.DictWriter(ruta_csv, fieldnames=campos)
+    escritor.writerows(datos)
 
 leer_csv()
