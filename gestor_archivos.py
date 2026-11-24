@@ -8,14 +8,27 @@ import os
 
 ruta_csv = "docs/inventario.csv"
 
-def inicializar():
-    pass
-
+# Lee el csv completo como una lista de diccionarios (lista de filas)
 def leer_csv():
+    datos = []
     with open(ruta_csv, newline='', encoding='utf-8') as archivo:
         lector = csv.DictReader(archivo)
         for fila in lector:
-            print(fila)
+            datos.append(fila)
+    return datos
+
+def inicializar():
+    pass
+
+# Lee una fila del csv
+def leer_fila(fila):
+    return leer_csv()[fila]
+
+# Devuelve el equipo que tenga la ID proporcionada
+def equipo_por_id(id):
+    for fila in leer_csv():
+        if fila["id_equipo"] == id:
+            return fila
 
 def escribir_csv(equipo):
     datos = {
@@ -43,4 +56,5 @@ def escribir_csv(equipo):
     escritor = csv.DictWriter(ruta_csv, fieldnames=campos)
     escritor.writerows(datos)
 
-leer_csv()
+datos = leer_csv()
+print(equipo_por_id("EQ-003"))
