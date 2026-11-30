@@ -56,5 +56,8 @@ def escribir_csv(equipo):
     escritor = csv.DictWriter(ruta_csv, fieldnames=campos)
     escritor.writerows(datos)
 
+def imagen_leer(ruta):
+    pass
+
 datos = leer_csv()
 print(equipo_por_id("EQ-003"))
