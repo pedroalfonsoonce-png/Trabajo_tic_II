@@ -3,7 +3,7 @@
 Modulo encargado de acceso a disco (lectura y escritura de CSV y copia de datos binarios).
 """
 import csv
-
+import modelos
 import os
 
 ruta_csv = "docs/inventario.csv"
@@ -14,14 +14,16 @@ def leer_csv():
     with open(ruta_csv, newline='', encoding='utf-8') as archivo:
         lector = csv.DictReader(archivo)
         for fila in lector:
-            datos.append(fila)
+            equipo = modelos.Equipo(fila["id_equipo"], fila["tipo"], fila["marca"], fila["modelo"], fila["num_serie"], fila["aula"], fila["estado"],
+                fila["fecha_alta"], fila["responsable"], fila["ruta_foto"], fila["notas"])
+            datos.append(equipo)
     return datos
 
 def inicializar():
     pass
 
 # Lee una fila del csv
-def leer_fila(fila):
+def leer_fila(fila) -> modelos.Equipo:
     return leer_csv()[fila]
 
 # Devuelve el equipo que tenga la ID proporcionada
@@ -30,7 +32,7 @@ def equipo_por_id(id):
         if fila["id_equipo"] == id:
             return fila
 
-def escribir_csv(equipo):
+def escribir_csv(equipo: modelos.Equipo):
     datos = {
         "id_equipo": equipo.id_equipo,
         "tipo": equipo.tipo,
@@ -59,5 +61,5 @@ def escribir_csv(equipo):
 def imagen_leer(ruta):
     pass
 
-datos = leer_csv()
-print(equipo_por_id("EQ-003"))
+equipo: modelos.Equipo = leer_fila(0)
+print(equipo)
