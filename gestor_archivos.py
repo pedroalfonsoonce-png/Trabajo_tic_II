@@ -34,7 +34,7 @@ def equipo_por_id(id):
 
 def escribir_csv(equipo: modelos.Equipo):
     datos = {
-        "id_equipo": equipo.id_equipo,
+        "id_equipo": equipo.idequipo,
         "tipo": equipo.tipo,
         "marca": equipo.marca,
         "modelo": equipo.modelo,
@@ -55,11 +55,15 @@ def escribir_csv(equipo: modelos.Equipo):
             "fecha_alta",
             "responsable",
             "ruta_foto"]
-    escritor = csv.DictWriter(ruta_csv, fieldnames=campos)
-    escritor.writerows(datos)
+
+    with open(ruta_csv, "w", encoding="utf-8", newline="") as archivo:
+        escritor = csv.DictWriter(archivo, fieldnames=campos)
+        escritor.writeheader()              # escribe la cabecera
+        escritor.writerow(datos)
 
 def imagen_leer(ruta):
     pass
 
 equipo: modelos.Equipo = leer_fila(0)
+escribir_csv(modelos.Equipo("TEST","TEST","TEST","TEST","TEST","TEST","TEST","TEST","yo","ru.png"))
 print(equipo)
