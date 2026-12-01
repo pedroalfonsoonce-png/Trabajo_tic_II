@@ -43,7 +43,8 @@ def escribir_csv(equipos: list[modelos.Equipo]):
             "estado",
             "fecha_alta",
             "responsable",
-            "ruta_foto"]
+            "ruta_foto",
+            "notas"]
 
     with open(ruta_csv, "w", encoding="utf-8", newline="") as archivo:
         escritor = csv.DictWriter(archivo, fieldnames=campos)
@@ -59,7 +60,8 @@ def escribir_csv(equipos: list[modelos.Equipo]):
                 "estado": equipo.estado,
                 "fecha_alta": equipo.fecha_alta,
                 "responsable": equipo.responsable,
-                "ruta_foto": equipo.notas
+                "ruta_foto": equipo.ruta_foto,
+                "notas": equipo.notas,
             }
             escritor.writerow(datos)
 
