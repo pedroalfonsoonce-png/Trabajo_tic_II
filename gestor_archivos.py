@@ -32,19 +32,8 @@ def equipo_por_id(id):
         if fila["id_equipo"] == id:
             return fila
 
-def escribir_csv(equipo: modelos.Equipo):
-    datos = {
-        "id_equipo": equipo.idequipo,
-        "tipo": equipo.tipo,
-        "marca": equipo.marca,
-        "modelo": equipo.modelo,
-        "num_serie": equipo.num_serie,
-        "aula": equipo.aula,
-        "estado": equipo.estado,
-        "fecha_alta": equipo.fecha_alta,
-        "responsable": equipo.responsable,
-        "ruta_foto": equipo.notas
-    }
+def escribir_csv(equipos: list[modelos.Equipo]):
+
     campos = ["id_equipo",
             "tipo",
             "marca",
@@ -56,10 +45,26 @@ def escribir_csv(equipo: modelos.Equipo):
             "responsable",
             "ruta_foto"]
 
-    with open(ruta_csv, "a", encoding="utf-8", newline="") as archivo:
+    with open(ruta_csv, "w", encoding="utf-8", newline="") as archivo:
         escritor = csv.DictWriter(archivo, fieldnames=campos)
         escritor.writeheader()              # escribe la cabecera
-        escritor.writerow(datos)
+        for equipo in equipos:
+            datos = {
+                "id_equipo": equipo.idequipo,
+                "tipo": equipo.tipo,
+                "marca": equipo.marca,
+                "modelo": equipo.modelo,
+                "num_serie": equipo.num_serie,
+                "aula": equipo.aula,
+                "estado": equipo.estado,
+                "fecha_alta": equipo.fecha_alta,
+                "responsable": equipo.responsable,
+                "ruta_foto": equipo.notas
+            }
+            escritor.writerow(datos)
+
+def copiar_imagen_binaria(a,b):
+    return a
 
 def imagen_leer(ruta):
     pass

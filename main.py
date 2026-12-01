@@ -4,13 +4,12 @@ PROYECTO TIC II - SGITI
 Sistema de Gestión e Inventario Tecnológico
 
 Archivo principal: main.py
-Autor: Alumno de 2º de Bachillerato
+Autores: Samuel Rosales Valverde y Pedro Lara Baca
 """
 
 import os
 from datetime import datetime
 
-# Importamos nuestros módulos propios
 from modelos import Equipo
 import gestor_archivos
 
@@ -32,33 +31,51 @@ def registrar_equipo(equipos):
             print("Error: Ya existe un equipo con ese ID.")
             return
 
-    tipo = input("Tipo de equipo (ordenador, proyector, impresora 3D): ")
+    tipo = input("Tipo de equipo: ")
+    marca = input("Marca: ")
+    modelo = input("Modelo: ")
+    num_serie = input("Número de serie: ")
     aula = input("Aula donde se encuentra: ")
     estado = input("Estado (funcionando, averiado o en reparación): ")
+    responsable = input("Responsable del equipo: ")
+    notas = input("Notas adicionales: ")
 
     # Registramos automáticamente la fecha actual
-    fecha = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+    fecha = datetime.now().strftime("%d-%m-%Y")
 
     ruta_foto = input("Ruta de la fotografía (opcional): ")
 
     # Copiamos la fotografía a nuestra carpeta
     if ruta_foto:
-        nombre_foto = identificador + os.path.splitext(ruta_foto)[1]
-        ruta_foto = gestor_archivos.copiar_imagen_binaria(
-            ruta_foto, nombre_foto
-        )
+        pass
+        # nombre_foto = identificador + os.path.splitext(ruta_foto)[1]
 
-        if ruta_foto is None:
-            ruta_foto = ""
+        # ruta_foto = gestor_archivos.copiar_imagen_binaria(
+        #     ruta_foto, nombre_foto
+        # )
 
-    # Creamos el objeto Equipo
+        # if ruta_foto is None:
+        #     ruta_foto = "Sin foto"
+    else:
+        ruta_foto = "Sin foto"
+
+    # Creamos el objeto Equipo con el nuevo modelo
     nuevo_equipo = Equipo(
-        identificador, tipo, aula, estado, fecha, ruta_foto
+        identificador,
+        tipo,
+        marca,
+        modelo,
+        num_serie,
+        aula,
+        estado,
+        fecha,
+        responsable,
+        ruta_foto,
+        notas
     )
 
     equipos.append(nuevo_equipo)
 
-    # Guardamos los cambios
     guardar_inventario(equipos)
 
     print("\nEquipo registrado correctamente.")
@@ -148,45 +165,8 @@ def eliminar_equipo(equipos):
 
     print("No se ha encontrado el equipo.")
 
-
 def guardar_inventario(equipos):
-    """Convierte los objetos en registros y guarda el inventario."""
-
-    registros = []
-
-    for equipo in equipos:
-        registros.append({
-            "id": equipo.idequipo,
-            "tipo": equipo.tipo,
-            "aula": equipo.aula,
-            "estado": equipo.estado,
-            "fecha_alta": equipo.fecha_alta,
-            "ruta_foto": equipo.ruta_foto
-        })
-
-    gestor_archivos.guardar_equipos(registros)
-
-
-def cargar_inventario():
-    """Carga los datos almacenados en el fichero CSV."""
-
-    registros = gestor_archivos.cargar_equipos()
-
-    equipos = []
-
-    for registro in registros:
-        equipo = Equipo(
-            registro["id"],
-            registro["tipo"],
-            registro["aula"],
-            registro["estado"],
-            registro["fecha_alta"],
-            registro["ruta_foto"]
-        )
-
-        equipos.append(equipo)
-
-    return equipos
+    gestor_archivos.escribir_csv(equipos)
 
 
 # --------------------------------------------------
