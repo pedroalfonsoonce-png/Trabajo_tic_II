@@ -135,11 +135,11 @@ El proyecto incluye como entregables:
 
 Proyecto realizado para la asignatura de **TIC II – 2º de Bachillerato**.
 
-**Nombre:** [Tu nombre]
+**Nombre:** Gerardo Jiménez, Pedro Lara, Samuel Rosales, Paco Espartero, Rubén Hueltes, Alfonso Medina
 
 **Curso:** 2º de Bachillerato
 
-**Centro:** [Nombre de tu instituto]
+**Centro:** Alfonso XI
 
 ---
 
