@@ -56,14 +56,10 @@ def escribir_csv(equipo: modelos.Equipo):
             "responsable",
             "ruta_foto"]
 
-    with open(ruta_csv, "w", encoding="utf-8", newline="") as archivo:
+    with open(ruta_csv, "a", encoding="utf-8", newline="") as archivo:
         escritor = csv.DictWriter(archivo, fieldnames=campos)
         escritor.writeheader()              # escribe la cabecera
         escritor.writerow(datos)
 
 def imagen_leer(ruta):
     pass
-
-equipo: modelos.Equipo = leer_fila(0)
-escribir_csv(modelos.Equipo("TEST","TEST","TEST","TEST","TEST","TEST","TEST","TEST","yo","ru.png"))
-print(equipo)
